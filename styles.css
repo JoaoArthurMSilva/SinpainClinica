@@ -1,0 +1,1389 @@
+/* =========================================================
+   Sinpain – Centro de Controle da Dor (Passos/MG)
+   Design System Editorial — Fidelidade Aurain
+   Paleta Institucional: #0E2F56 (Navy) · #17A479 (Emerald)
+   ========================================================= */
+
+:root {
+  --color-hero-deep: #0B223E;
+  --color-brand-navy: #0E2F56;
+  --color-hero-mid: #12485B;
+  --color-brand-teal: #17A479;
+  --color-brand-teal-hover: #128562;
+
+  --color-bg-canvas: #F7F5F0;
+  --color-bg-panel-white: #FCFBF8;
+  --color-bg-panel-tint: #DCEAE5;
+  --color-bg-pill-badge: #FFFFFF;
+
+  --color-text-primary: #10243D;
+  --color-text-secondary: #4E6072;
+  --color-text-muted: #6E7F90;
+  --color-border-hairline: #D8E0DC;
+  --color-white: #FFFFFF;
+
+  --font-sans: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --container-max: 1140px;
+  --container-pad: clamp(20px, 5vw, 48px);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: linear-gradient(
+    180deg,
+    #EAF2F7 0%,
+    #E3F0EC 26%,
+    #F3F7F6 52%,
+    #E6EFF6 76%,
+    #E0EFEA 100%
+  );
+  background-attachment: fixed;
+  color: var(--color-text-primary);
+  font-size: 14px;
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+}
+
+/* =========================================================
+   3.1 Header Flutuante Integrado
+   ========================================================= */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 68px;
+  z-index: 100;
+  background-color: transparent;
+  transition: background-color 0.3s var(--ease-editorial),
+              backdrop-filter 0.3s var(--ease-editorial),
+              border-color 0.3s var(--ease-editorial);
+  border-bottom: 1px solid transparent;
+}
+
+.site-header.is-scrolled {
+  background-color: rgba(11, 34, 62, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.header-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.brand-logo {
+  height: 28px;
+  width: auto;
+  object-fit: contain;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+.nav-link {
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.84);
+  transition: color 0.2s ease;
+  position: relative;
+  padding-block: 4px;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background-color: var(--color-brand-teal);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s var(--ease-editorial);
+}
+
+.nav-link:hover {
+  color: var(--color-white);
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+.menu-btn {
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 50%;
+  transition: background-color 0.2s ease;
+}
+
+.menu-btn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.menu-line {
+  display: block;
+  width: 20px;
+  height: 1.5px;
+  background-color: var(--color-white);
+  transition: transform 0.28s var(--ease-editorial);
+}
+
+.menu-btn.is-open .menu-line:first-child {
+  transform: translateY(3.75px) rotate(45deg);
+}
+
+.menu-btn.is-open .menu-line:last-child {
+  transform: translateY(-3.75px) rotate(-45deg);
+}
+
+.drawer-menu {
+  position: fixed;
+  top: 68px;
+  left: 0;
+  right: 0;
+  background-color: rgba(11, 34, 62, 0.97);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 20px var(--container-pad) 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  z-index: 99;
+  transform: translateY(-16px);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.3s var(--ease-editorial), opacity 0.25s ease;
+}
+
+.drawer-menu.is-open {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.drawer-menu a {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.9);
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.drawer-menu a:last-child {
+  border-bottom: none;
+  color: #6EE7BE;
+}
+
+/* =========================================================
+   3.2 Hero Canelado com Imagem Original + Leque de 5 Cards
+   ========================================================= */
+.hero {
+  position: relative;
+  min-height: 760px;
+  padding-top: 132px;
+  padding-bottom: 56px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--color-hero-deep);
+}
+
+/* Imagem original do Hero de clinicasinpain.com.br */
+.hero-bg-photo {
+  position: absolute;
+  inset: -12px;
+  width: calc(100% + 24px);
+  height: 82%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.85;
+  filter: blur(5px) saturate(0.95);
+  transform: scale(1.04);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Camada de colunas caneladas / vidro estriado */
+.hero-fluted {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    125deg,
+    rgba(11, 34, 62, 0.72) 0%,
+    rgba(14, 47, 86, 0.54) 50%,
+    rgba(23, 164, 121, 0.34) 100%
+  );
+  pointer-events: none;
+}
+
+@keyframes fluteShimmer {
+  0% { opacity: 0.88; }
+  100% { opacity: 1; }
+}
+
+/* Degradê vertical dissolvendo para #F7F5F0 */
+.hero-fade {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(
+    180deg,
+    rgba(11, 34, 62, 0.36) 0%,
+    rgba(14, 47, 86, 0.22) 38%,
+    rgba(23, 164, 121, 0.10) 58%,
+    rgba(234, 242, 247, 0.88) 80%,
+    #EAF2F7 95%
+  );
+  pointer-events: none;
+}
+
+/* Arco geométrico sutil */
+.hero-arc {
+  position: absolute;
+  left: 50%;
+  top: 290px;
+  width: 780px;
+  height: 780px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  max-width: 780px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+.hero-title {
+  font-size: clamp(34px, 5.2vw, 64px);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--color-white);
+  margin-bottom: 18px;
+}
+
+.hero-subtitle {
+  font-size: clamp(13px, 1.2vw, 14.5px);
+  font-weight: 400;
+  line-height: 1.58;
+  color: #D8E6EE;
+  max-width: 480px;
+  margin-inline: auto;
+  margin-bottom: 28px;
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 26px;
+  border-radius: 9999px;
+  background-color: var(--color-white);
+  color: var(--color-brand-navy);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 0 14px 28px -12px rgba(11, 34, 62, 0.45);
+  transition: transform 0.22s var(--ease-editorial), background-color 0.2s ease, color 0.2s ease;
+}
+
+.hero-cta:hover {
+  transform: translateY(-2px) scale(1.025);
+  background-color: var(--color-brand-teal);
+  color: var(--color-white);
+}
+
+.hero-stagger {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.65s var(--ease-editorial), transform 0.65s var(--ease-editorial);
+}
+
+.hero-stagger.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Leque de 5 Cards Fotográficos */
+.hero-fan {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 66px;
+  padding-inline: 16px;
+  perspective: 1200px;
+}
+
+.fan-card {
+  width: 162px;
+  height: 196px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 3px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 20px 38px -16px rgba(14, 47, 86, 0.28);
+  background-color: var(--color-bg-panel-tint);
+  flex-shrink: 0;
+  transform: scale(0.92) translateY(24px);
+  opacity: 0;
+  transition: transform 0.75s var(--ease-editorial), opacity 0.65s var(--ease-editorial), box-shadow 0.35s ease;
+}
+
+.fan-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s var(--ease-editorial);
+}
+
+.fan-card:hover img {
+  transform: scale(1.06);
+}
+
+.fan-card:hover {
+  z-index: 10;
+  box-shadow: 0 26px 46px -14px rgba(14, 47, 86, 0.36);
+}
+
+.fan-card.is-visible[data-pos="1"] { opacity: 1; transform: rotate(-14deg) translateY(34px); }
+.fan-card.is-visible[data-pos="2"] { opacity: 1; transform: rotate(-7deg) translateY(10px); }
+.fan-card.is-visible[data-pos="3"] { opacity: 1; transform: rotate(0deg) translateY(-6px); z-index: 3; }
+.fan-card.is-visible[data-pos="4"] { opacity: 1; transform: rotate(7deg) translateY(10px); }
+.fan-card.is-visible[data-pos="5"] { opacity: 1; transform: rotate(14deg) translateY(34px); }
+
+/* =========================================================
+   Cabeçalho Centralizado com Pílula + Linha Vertical
+   ========================================================= */
+.section-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 44px;
+}
+
+.eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  border-radius: 9999px;
+  background-color: var(--color-bg-pill-badge);
+  border: 1px solid var(--color-border-hairline);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.connector-line {
+  width: 1px;
+  height: 22px;
+  background-color: var(--color-border-hairline);
+  margin-block: 0;
+}
+
+.section-title {
+  font-size: clamp(26px, 3.2vw, 38px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--color-text-primary);
+  margin-top: 8px;
+}
+
+/* =========================================================
+   3.3 Sobre a Sinpain (Card Triplo sem Espaçamento)
+   ========================================================= */
+.section-sobre {
+  padding-block: clamp(60px, 7vw, 88px);
+}
+
+.sobre-triple {
+  display: grid;
+  grid-template-columns: 0.82fr 1.82fr 0.82fr;
+  gap: 0;
+  min-height: 350px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--color-border-hairline);
+  box-shadow: 0 24px 50px -30px rgba(14, 47, 86, 0.18);
+}
+
+.sobre-panel-left {
+  background-color: var(--color-bg-panel-white);
+  padding: 30px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.sobre-kpis {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sobre-kpi-num {
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--color-brand-navy);
+  font-variant-numeric: tabular-nums;
+}
+
+.sobre-kpi-text {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--color-text-secondary);
+  margin-top: 4px;
+}
+
+.sobre-panel-foot {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+  border-top: 1px solid var(--color-border-hairline);
+  padding-top: 14px;
+}
+
+.sobre-panel-center {
+  position: relative;
+  overflow: hidden;
+  min-height: 320px;
+}
+
+.sobre-panel-center img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s var(--ease-editorial);
+}
+
+.sobre-triple:hover .sobre-panel-center img {
+  transform: scale(1.03);
+}
+
+.sobre-panel-right {
+  background-color: var(--color-bg-panel-tint);
+  padding: 30px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.sobre-right-title {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--color-brand-navy);
+}
+
+.sobre-right-text {
+  font-size: 13px;
+  line-height: 1.58;
+  color: var(--color-text-secondary);
+}
+
+/* =========================================================
+   3.4 Benefícios da Terapia (Pilha de 3 Cards + 3 Colunas)
+   ========================================================= */
+.section-beneficios {
+  padding-block: clamp(56px, 7vw, 84px);
+}
+
+.cards-stack {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 295px;
+  margin-top: 10px;
+}
+
+.stack-card {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 3px solid var(--color-white);
+  box-shadow: 0 22px 42px -20px rgba(14, 47, 86, 0.28);
+  transition: transform 0.65s var(--ease-editorial), box-shadow 0.35s ease;
+  background-color: var(--color-bg-panel-tint);
+}
+
+.stack-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.stack-card--left {
+  width: 210px;
+  height: 252px;
+  z-index: 1;
+  transform: rotate(-2deg) translateX(28px) translateY(10px);
+}
+
+.stack-card--center {
+  width: 238px;
+  height: 282px;
+  z-index: 3;
+  transform: translateY(0);
+}
+
+.stack-card--right {
+  width: 210px;
+  height: 252px;
+  z-index: 2;
+  transform: rotate(2deg) translateX(-28px) translateY(10px);
+}
+
+.cards-stack.is-visible .stack-card--left {
+  transform: rotate(-8deg) translateX(28px) translateY(10px);
+}
+
+.cards-stack.is-visible .stack-card--right {
+  transform: rotate(8deg) translateX(-28px) translateY(10px);
+}
+
+.stack-card:hover {
+  z-index: 5;
+  transform: translateY(-6px) rotate(0deg) scale(1.03) !important;
+  box-shadow: 0 28px 50px -16px rgba(14, 47, 86, 0.34);
+}
+
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin-top: 48px;
+  text-align: center;
+}
+
+.benefit-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding-inline: 10px;
+}
+
+.benefit-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--color-white);
+  box-shadow: 0 8px 20px -8px rgba(14, 47, 86, 0.22);
+  background-color: var(--color-bg-panel-tint);
+}
+
+.benefit-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.benefit-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-brand-navy);
+}
+
+.benefit-desc {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--color-text-secondary);
+  max-width: 280px;
+}
+
+/* =========================================================
+   3.5 Nossos Tratamentos (Lista / Acordeão)
+   ========================================================= */
+.section-tratamentos {
+  padding-block: clamp(56px, 7vw, 88px);
+}
+
+.accordion-list {
+  border-top: 1px solid var(--color-border-hairline);
+}
+
+.accordion-item {
+  border-bottom: 1px solid var(--color-border-hairline);
+}
+
+.accordion-trigger {
+  width: 100%;
+  padding-block: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  text-align: left;
+  transition: padding-left 0.25s var(--ease-editorial);
+}
+
+.accordion-trigger:hover {
+  padding-left: 6px;
+}
+
+.accordion-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.accordion-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--color-brand-navy);
+  flex-shrink: 0;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.accordion-item.is-open .accordion-dot,
+.accordion-trigger:hover .accordion-dot {
+  background-color: var(--color-brand-teal);
+  transform: scale(1.25);
+}
+
+.accordion-title {
+  font-size: clamp(20px, 2.5vw, 30px);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--color-text-primary);
+}
+
+.accordion-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+  transition: color 0.2s ease;
+}
+
+.accordion-trigger:hover .accordion-right,
+.accordion-item.is-open .accordion-right {
+  color: var(--color-brand-navy);
+}
+
+.accordion-chevron {
+  display: inline-block;
+  transition: transform 0.32s var(--ease-editorial);
+}
+
+.accordion-item.is-open .accordion-chevron {
+  transform: rotate(180deg);
+}
+
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.36s var(--ease-editorial), opacity 0.3s ease;
+  opacity: 0;
+}
+
+.accordion-item.is-open .accordion-panel {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.accordion-panel-inner {
+  overflow: hidden;
+}
+
+.accordion-content {
+  padding: 0 0 26px 23px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.accordion-desc {
+  font-size: 14px;
+  line-height: 1.62;
+  color: var(--color-text-secondary);
+  max-width: 660px;
+}
+
+.accordion-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 20px;
+  border-radius: 9999px;
+  background-color: var(--color-brand-navy);
+  color: var(--color-white);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.accordion-cta:hover {
+  background-color: var(--color-brand-teal);
+  transform: translateY(-1px);
+}
+
+/* =========================================================
+   Equipe compacta (opcional, elegante e fiel ao ritmo)
+   ========================================================= */
+.team-strip {
+  margin-top: 52px;
+  padding-top: 32px;
+  border-top: 1px solid var(--color-border-hairline);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.team-mini {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 12px;
+  background-color: var(--color-bg-panel-white);
+  border: 1px solid var(--color-border-hairline);
+}
+
+.team-mini img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.team-mini-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-brand-navy);
+  line-height: 1.25;
+}
+
+.team-mini-role {
+  font-size: 11px;
+  color: var(--color-text-muted);
+  line-height: 1.3;
+  margin-top: 2px;
+}
+
+/* =========================================================
+   3.6 Rodapé Compacto
+   ========================================================= */
+.site-footer {
+  border-top: 1px solid var(--color-border-hairline);
+  padding-block: 44px 32px;
+  background: rgba(224, 239, 234, 0.45);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1.2fr 0.8fr;
+  gap: 28px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--color-border-hairline);
+}
+
+.footer-brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-emblem {
+  height: 32px;
+  width: auto;
+}
+
+.footer-wordmark {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.footer-wordmark strong {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--color-brand-navy);
+}
+
+.footer-wordmark span {
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--color-brand-teal-hover);
+  margin-top: 2px;
+}
+
+.footer-desc {
+  margin-top: 12px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--color-text-secondary);
+  max-width: 270px;
+}
+
+.footer-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-brand-navy);
+  margin-bottom: 10px;
+}
+
+.footer-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 12.5px;
+  color: var(--color-text-secondary);
+}
+
+.footer-list a:hover {
+  color: var(--color-brand-teal-hover);
+}
+
+.footer-bottom {
+  padding-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 11.5px;
+  color: var(--color-text-muted);
+}
+
+/* Reveal helper */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.65s var(--ease-editorial), transform 0.65s var(--ease-editorial);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================================
+   Responsividade
+   ========================================================= */
+@media (max-width: 1024px) {
+  .fan-card {
+    width: 126px;
+    height: 154px;
+  }
+  .sobre-triple {
+    grid-template-columns: 1fr 1fr;
+  }
+  .sobre-panel-center {
+    grid-column: 1 / -1;
+    order: -1;
+    min-height: 260px;
+  }
+  .team-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .nav-links {
+    display: none;
+  }
+  .hero {
+    min-height: 620px;
+    padding-top: 112px;
+  }
+  .hero-fan {
+    gap: 8px;
+    margin-top: 44px;
+  }
+  .fan-card[data-pos="1"],
+  .fan-card[data-pos="5"] {
+    display: none;
+  }
+  .fan-card {
+    width: 108px;
+    height: 132px;
+  }
+  .sobre-triple,
+  .benefits-grid,
+  .team-strip,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+  .stack-card--left,
+  .stack-card--right {
+    width: 130px;
+    height: 162px;
+  }
+  .stack-card--center {
+    width: 162px;
+    height: 196px;
+  }
+  .cards-stack.is-visible .stack-card--left {
+    transform: rotate(-5deg) translateX(20px) translateY(8px);
+  }
+  .cards-stack.is-visible .stack-card--right {
+    transform: rotate(5deg) translateX(-20px) translateY(8px);
+  }
+  .accordion-right span.label-text {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal,
+  .hero-stagger,
+  .fan-card {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Imagens dentro dos itens expandidos de Tratamentos */
+.accordion-content {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  align-items: center;
+  gap: 24px;
+  padding: 4px 0 26px 23px;
+}
+
+.accordion-media {
+  width: 220px;
+  height: 142px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--color-border-hairline);
+  background-color: var(--color-bg-panel-tint);
+  flex-shrink: 0;
+}
+
+.accordion-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s var(--ease-editorial);
+}
+
+.accordion-item.is-open .accordion-media:hover img {
+  transform: scale(1.05);
+}
+
+.accordion-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+/* Card de Localização com Google Maps */
+.location-card {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 0;
+  margin-bottom: 44px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--color-border-hairline);
+  background-color: var(--color-bg-panel-white);
+  box-shadow: 0 20px 44px -28px rgba(14, 47, 86, 0.16);
+}
+
+.location-info {
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 12px;
+}
+
+.location-title {
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--color-brand-navy);
+  letter-spacing: -0.015em;
+}
+
+.location-address {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+.location-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 6px;
+}
+
+.location-wa {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--color-brand-teal-hover);
+}
+
+.location-wa:hover,
+.map-link {
+  color: var(--color-brand-teal-hover);
+  text-decoration: underline;
+}
+
+.location-map {
+  min-height: 260px;
+  background-color: var(--color-bg-panel-tint);
+}
+
+.location-map iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 260px;
+  border: 0;
+}
+
+@media (max-width: 767px) {
+  .accordion-content {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding-left: 0;
+  }
+  .accordion-media {
+    width: 100%;
+    height: 180px;
+  }
+  .location-card {
+    grid-template-columns: 1fr;
+  }
+  .location-map,
+  .location-map iframe {
+    min-height: 220px;
+  }
+}
+
+/* Cards encolhidos que abrem suavemente ao passar o mouse */
+.beneficios-hint {
+  margin-top: 12px;
+  font-size: 12.5px;
+  color: var(--color-text-muted);
+}
+
+.hover-deck {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  align-items: start;
+  max-width: 1020px;
+  margin-inline: auto;
+  margin-top: 14px;
+  padding-block: 16px;
+  transition: gap 0.55s var(--ease-editorial), max-width 0.55s var(--ease-editorial);
+}
+
+.hover-deck:hover,
+.hover-deck.is-open {
+  gap: 24px;
+  max-width: 1140px;
+}
+
+.hover-deck .split-card {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: rgba(252, 251, 248, 0.96);
+  border: 1px solid var(--color-border-hairline);
+  box-shadow: 0 22px 44px -22px rgba(14, 47, 86, 0.28);
+  cursor: pointer;
+  transform-origin: center top;
+  transition: transform 0.55s var(--ease-editorial),
+              box-shadow 0.45s var(--ease-editorial),
+              border-color 0.35s ease;
+}
+
+/* Estado inicial: encolhidos e levemente empilhados em leque */
+.hover-deck .split-card[data-slot="left"] {
+  z-index: 1;
+  transform: translateX(34%) rotate(-9deg) scale(0.88);
+}
+
+.hover-deck .split-card[data-slot="center"] {
+  z-index: 3;
+  transform: translateY(-6px) scale(0.96);
+}
+
+.hover-deck .split-card[data-slot="right"] {
+  z-index: 2;
+  transform: translateX(-34%) rotate(9deg) scale(0.88);
+}
+
+/* Ao passar o mouse na área: todos abrem e alinham */
+.hover-deck:hover .split-card,
+.hover-deck.is-open .split-card {
+  transform: translateX(0) translateY(0) rotate(0deg) scale(1);
+  z-index: 3;
+}
+
+/* Destaque extra no card que está sob o mouse */
+.hover-deck .split-card:hover,
+.hover-deck .split-card.is-active {
+  transform: translateY(-8px) scale(1.025) !important;
+  border-color: rgba(23, 164, 121, 0.55);
+  box-shadow: 0 28px 56px -20px rgba(14, 47, 86, 0.32);
+  z-index: 6 !important;
+}
+
+.split-card-media {
+  position: relative;
+  height: 225px;
+  overflow: hidden;
+  background-color: var(--color-bg-panel-tint);
+}
+
+.split-card-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(11, 34, 62, 0.72) 0%, rgba(11, 34, 62, 0.14) 55%, transparent 100%);
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.hover-deck:hover .split-card-media::after,
+.hover-deck.is-open .split-card-media::after {
+  opacity: 0.35;
+}
+
+.split-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-editorial);
+}
+
+.hover-deck .split-card:hover .split-card-media img {
+  transform: scale(1.06);
+}
+
+.split-index {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  padding: 5px 11px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, var(--color-brand-navy) 0%, var(--color-brand-teal) 100%);
+  color: var(--color-white);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.media-caption {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 14px;
+  z-index: 2;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-white);
+  letter-spacing: -0.01em;
+  transition: opacity 0.3s ease, transform 0.35s var(--ease-editorial);
+}
+
+.hover-deck:hover .media-caption,
+.hover-deck.is-open .media-caption {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+/* Corpo explicativo começa recolhido e abre suavemente no hover */
+.split-card-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.48s var(--ease-editorial), opacity 0.36s ease, padding 0.45s var(--ease-editorial);
+  padding: 0 22px;
+}
+
+.hover-deck:hover .split-card-body,
+.hover-deck.is-open .split-card-body,
+.hover-deck .split-card.is-active .split-card-body {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  padding: 20px 22px 24px;
+  border-top: 2px solid rgba(23, 164, 121, 0.24);
+}
+
+.split-card-body > * {
+  overflow: hidden;
+}
+
+.split-card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.split-card-title {
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--color-brand-navy);
+  line-height: 1.25;
+}
+
+.split-card-tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-brand-teal-hover);
+  margin-top: 2px;
+}
+
+.split-card-desc {
+  font-size: 13px;
+  line-height: 1.58;
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 900px) {
+  .hover-deck {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .hover-deck .split-card[data-slot="left"],
+  .hover-deck .split-card[data-slot="center"],
+  .hover-deck .split-card[data-slot="right"] {
+    transform: none !important;
+  }
+  .hover-deck .split-card-body {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    padding: 20px 22px 24px;
+    border-top: 1px solid var(--color-border-hairline);
+  }
+  .media-caption,
+  .beneficios-hint {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hover-deck .split-card {
+    transform: none !important;
+  }
+  .hover-deck .split-card-body {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    padding: 20px 22px 24px;
+  }
+}
